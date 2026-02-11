@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gia's Mystery Scoops</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(to right, #e8dede, #f3eaea);
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Playfair Display', cursive;
+    font-size: 48px;
+    margin-top: 40px;
+    font-weight: 400;
+}
+
+.subtitle {
+    margin-bottom: 40px;
+    font-size: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 40px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    border: 3px solid black;
+    padding: 40px 20px;
+    background: rgba(255,255,255,0.4);
+}
+
+.card h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.freegift {
+    font-style: italic;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #444;
+}
+
+#result {
+    margin-top: 40px;
+    font-size: 20px;
+    font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Gia's Mystery Scoops ✨</h1>
+<p class="subtitle">Choose your scoop package below</p>
+
+<div class="grid">
+
+    <div class="card">
+        <h2>1 Scoop</h2>
+        <div class="price">$15</div>
+        <button onclick="grabScoops(1)">Select</button>
+    </div>
+
+    <div class="card">
+        <h2>2 Scoops</h2>
+        <div class="price">$30</div>
+        <div class="freegift">1 free gift</div>
+        <button onclick="grabScoops(2)">Select</button>
+    </div>
+
+    <div class="card">
+        <h2>3 Scoops</h2>
+        <div class="price">$45</div>
+        <div class="freegift">1 free gift</div>
+        <button onclick="grabScoops(3)">Select</button>
+    </div>
+
+    <div class="card">
+        <h2>4 Scoops</h2>
+        <div class="price">$60</div>
+        <div class="freegift">2 free gifts</div>
+        <button onclick="grabScoops(4)">Select</button>
+    </div>
+
+    <div class="card">
+        <h2>5 Scoops</h2>
+        <div class="price">$70</div>
+        <div class="freegift">2 free gifts</div>
+        <button onclick="grabScoops(5)">Select</button>
+    </div>
+
+</div>
+
+<div id="result"></div>
+
+<script>
+const items = [
+    "Sticker Pack",
+    "Mini Plush",
+    "Jewelry Piece",
+    "Candy Bundle",
+    "Keychain",
+    "Beauty Item",
+    "Accessory",
+    "Surprise Bonus Item"
+];
+
+function grabScoops(number) {
+    let results = [];
+
+    for (let i = 0; i < number; i++) {
+        let randomItem = items[Math.floor(Math.random() * items.length)];
+        results.push(randomItem);
+    }
+
+    document.getElementById("result").innerText =
+        "Your Mystery Scoops contain: " + results.join(", ");
+}
+</script>
+
+</body>
+</html>
